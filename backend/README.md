@@ -38,6 +38,23 @@ The local service is available at:
 
 Stop the development server with `Ctrl+C`.
 
+### Open the local Policy Assistant
+
+Start the API on `127.0.0.1:8000` using the command above. The local demo uses C1 and needs the
+verified corpus index and a configured generation endpoint. See **Run the C0 baseline RAG API**
+for server-side generator settings, which C1 shares.
+
+In a second terminal at the repository root, run:
+
+```powershell
+bun run dev:assistant
+```
+
+Open `http://127.0.0.1:5173/assistant`. Questions go through the loopback development proxy to
+FastAPI. The interface displays the answer or refusal together with any returned passages and
+citation labels. The normal frontend build displays the preview. If you configure a hosted
+generator, submitting questions may incur API charges.
+
 ## Run backend quality checks
 
 Check formatting:
